@@ -7,6 +7,11 @@
   import { validateEmail, validatePassword } from '../../lib/validation';
   import { login } from '../../lib/api/auth';
 
+  const savedToken = localStorage.getItem("accessToken");
+
+  if (savedToken) {
+      window.location.href = "/scraper";
+  }
   
   const savedEmail = localStorage.getItem("email");
   let email = $state(savedEmail === null ? "" : savedEmail);

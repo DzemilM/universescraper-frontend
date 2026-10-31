@@ -257,6 +257,19 @@
 }
 .icon-btn:hover { color: var(--ink); border-color: var(--border-strong); }
 .icon-btn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring); }
+/* Copied state — the button widens to fit the label */
+.icon-btn.is-copied {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 12px;
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 500;
+}
 
 /* ---------- Preview view ---------- */
 .preview { margin: 0; }

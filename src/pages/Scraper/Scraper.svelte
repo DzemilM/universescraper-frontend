@@ -4,6 +4,13 @@
   import '../SignIn/SignIn.css'
   import './Scraper.css'
   import { scrape } from '../../lib/api/scraper';
+  import { validateUrl } from '../../lib/validation';
+
+  const savedToken = localStorage.getItem("accessToken");
+
+  if (!savedToken) {
+      window.location.href = "/";
+  }
 
   // Sites the backend has a custom parser for — shown as quick-fill chips.
   const examples = [
@@ -18,6 +25,7 @@
   let formError = $state("");
   let view = $state("preview"); // "preview" | "raw"
   let scrapedUrl = $state("");
+  let isCopied = $state(false); // true for a moment after copying → button shows "Copied!"
 
   // The backend's answer: an object for JSON, a string for HTML, null before the first scrape.
   let result = $state(null);
@@ -32,6 +40,12 @@
 
     event.preventDefault();
     const token = localStorage.getItem("accessToken");
+    const urlError = validateUrl(url);
+
+    if (urlError.length > 0) {
+      formError = urlError;
+      return;
+    }
 
     if (!token) {
       window.location.href = "/";
@@ -56,6 +70,24 @@
   function logout(){
       localStorage.removeItem("accessToken");
       window.location.href = "/";
+  }
+
+  function copyResult() {
+    navigator.clipboard.writeText(rawText);
+    isCopied = true;
+    setTimeout(() => {
+      isCopied = false;
+    }, 2000);
+  }
+
+  function downloadResult() {
+    const file = new Blob([rawText], { 
+      type: isHtml ? "text/html" : "application/json" 
+    });
+    const link = document.createElement("a");   // 1. make a new <a> link (not on the page)
+    link.href = URL.createObjectURL(file);      // 2. give the file a temporary address, point the link at it
+    link.download = isHtml ? "result.html" : "result.json";// 3. the file name to save as
+    link.click();                               // 4. click it from code → download starts
   }
 
   // Turns "in_stock" / "countryOfOrigin" into "In stock" / "Country of origin".
@@ -169,13 +201,33 @@
               <button role="tab" type="button" aria-selected={view === "raw"} onclick={() => view = "raw"}>{isHtml ? "Code" : "JSON"}</button>
             </div>
             <button 
-              class="icon-btn" 
-              onclick={() => navigator.clipboard.writeText(rawText)}
-              type="button" 
+              class="icon-btn"
+              class:is-copied={isCopied}
+              onclick={copyResult}
+              type="button"
               aria-label={isHtml ? "Copy HTML" : "Copy JSON"}>
+              {#if isCopied}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                <span>Copied!</span>
+              {:else}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              {/if}
+            </button>
+            <span class="sr-only" aria-live="polite">{isCopied ? "Copied to clipboard" : ""}</span>
+            <button
+              class="icon-btn"
+              onclick={downloadResult}
+              type="button"
+              aria-label={isHtml ? "Download HTML file" : "Download JSON file"}
+              title={isHtml ? "Download .html" : "Download .json"}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="12" height="12" rx="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                <path d="M12 3v12M7 10l5 5 5-5" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
               </svg>
             </button>
           </div>
