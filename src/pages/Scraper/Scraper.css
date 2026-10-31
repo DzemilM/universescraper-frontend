@@ -155,6 +155,64 @@
 .chip:hover { border-color: var(--border-strong); background: var(--surface); }
 .chip:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring); }
 
+/* ---------- Recent scrapes ---------- */
+.recent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.recent__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.recent__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recent__list li { min-width: 0; max-width: 100%; }
+.recent__item {
+  display: block;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.recent__item:hover { border-color: var(--border-strong); }
+.recent__item:focus-visible,
+.recent__clear:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.recent__clear {
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 12px;
+  cursor: pointer;
+}
+.recent__clear:hover { color: var(--danger); }
+
 /* =========================================================
    Result card
    ========================================================= */
@@ -383,6 +441,9 @@
   .url-bar input { padding: 0 10px; }
   .url-bar__submit { width: 100%; }
   .page-frame { height: 440px; }
+  .recent { flex-wrap: wrap; }
+  .recent__list { flex-basis: 100%; order: 3; }
+  .recent__item { max-width: 100%; }
   .result__head { flex-direction: column; align-items: stretch; }
   .result__tools { justify-content: space-between; }
   .preview__row,

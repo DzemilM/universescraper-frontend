@@ -27,6 +27,10 @@
   let scrapedUrl = $state("");
   let isCopied = $state(false); // true for a moment after copying → button shows "Copied!"
 
+  // Last scraped links, newest first
+  const savedRecent = localStorage.getItem("recentScrapes");
+  let recent = $state(savedRecent === null ? [] : JSON.parse(savedRecent));
+
   // The backend's answer: an object for JSON, a string for HTML, null before the first scrape.
   let result = $state(null);
 
@@ -59,6 +63,8 @@
     try {
       result = await scrape(url, format, token);
       scrapedUrl = url;
+      recent = [scrapedUrl, ...recent.filter((r) => r !== scrapedUrl)].slice(0, 5);
+      localStorage.setItem("recentScrapes", JSON.stringify(recent));
     } catch(error) {
       formError = error.message;
     } finally {
@@ -95,6 +101,11 @@
     link.click();                               // 4. click it from code → download starts
   }
 
+  function clearRecent() {
+    recent = [];
+    localStorage.removeItem("recentScrapes");
+  }
+
   // Turns "in_stock" / "countryOfOrigin" into "In stock" / "Country of origin".
   function prettyKey(key){
     const words = key.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
@@ -103,6 +114,11 @@
 
   function isLong(value){
     return String(value).length > 120;
+  }
+
+  // "https://www.example.com/page/" → "example.com/page"
+  function shortLink(link){
+    return link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   }
 </script>
 
@@ -170,6 +186,33 @@
           </div>
         </div>
       </div>
+
+      {#if recent.length > 0}
+        <div class="recent">
+          <span class="recent__label" id="recent-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            Recent
+          </span>
+          <ul class="recent__list" aria-labelledby="recent-label">
+            {#each recent as link}
+              <li>
+                <button 
+                  class="recent__item" 
+                  type="button" 
+                  title={link}
+                  onclick={() => url = link}
+                  >
+                  {shortLink(link)}
+                </button>
+              </li>
+            {/each}
+          </ul>
+          <button class="recent__clear" onclick={clearRecent} type="button">Clear</button>
+        </div>
+      {/if}
     </section>
 
     <div class="form-alert" role="alert" hidden={!formError}>
