@@ -16,7 +16,7 @@
   const examples = [
     { label: 'Book', url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html' },
     { label: 'Pokémon', url: 'https://scrapeme.live/shop/Bulbasaur/' },
-    { label: 'Car', url: 'https://webscraper.io/test-sites/e-commerce/static/product/31' },
+    { label: 'Car', url: 'https://webscraper.io/test-sites/product/ferrari-f40-1984-c005' },
   ];
 
   let url = $state("");
@@ -39,6 +39,7 @@
   async function handleSubmit(event){
 
     event.preventDefault();
+    url = url.trim(); // cut spaces from pasting, so the backend gets a clean link
     const token = localStorage.getItem("accessToken");
     const urlError = validateUrl(url);
 
@@ -72,12 +73,16 @@
       window.location.href = "/";
   }
 
-  function copyResult() {
-    navigator.clipboard.writeText(rawText);
-    isCopied = true;
-    setTimeout(() => {
-      isCopied = false;
-    }, 2000);
+  async function copyResult() {
+    try {
+      await navigator.clipboard.writeText(rawText); // waits until the browser says yes or no
+      isCopied = true;
+      setTimeout(() => {
+        isCopied = false;
+      }, 2000);
+    } catch {
+      formError = "Couldn't copy. Open the JSON/Code tab, select the text and press Ctrl+C.";
+    }
   }
 
   function downloadResult() {

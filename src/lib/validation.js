@@ -24,9 +24,11 @@ export function validatePassword(value) {
 }
 
 export function validateUrl(value) {
-    if (value.length === 0) {
+    const trimmedVal = value.trim();
+
+    if (trimmedVal.length === 0) {
         return "Paste a link first";
-    } else if (!value.startsWith("http://") && !value.startsWith("https://")) {
+    } else if (!trimmedVal.startsWith("http://") && !trimmedVal.startsWith("https://")) {
         return "Link must start with http:// or https://";
     } else {
         return "";
