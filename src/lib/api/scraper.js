@@ -1,5 +1,7 @@
+import { API_URL } from './config';
+
 export async function scrape(url, format, token) {
-  const address = `http://localhost:8000/scrape?url=${encodeURIComponent(url)}&output=${format}`;
+  const address = `${API_URL}/scrape?url=${encodeURIComponent(url)}&output=${format}`;
   const response = await fetch(address, {
     headers: {
       "Authorization": `Bearer ${token}`

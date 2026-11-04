@@ -1,5 +1,7 @@
+import { API_URL } from './config';
+
 export async function login(email, password) {
-  const response = await fetch("http://localhost:8000/login", {
+  const response = await fetch(`${API_URL}/login`, {
     method: "POST",
     body: new URLSearchParams({
         username: email,
@@ -18,7 +20,7 @@ export async function login(email, password) {
 
 
 export async function signup(email, password) {
-  const response = await fetch("http://localhost:8000/signup", {
+  const response = await fetch(`${API_URL}/signup`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
