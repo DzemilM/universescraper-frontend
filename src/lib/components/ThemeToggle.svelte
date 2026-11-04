@@ -9,8 +9,6 @@
     localStorage.setItem("theme", theme)
   })
   // Light / dark switch, shared so every page can use it.
-  //
-  // TODO 10 — Theme toggle (see the list in pages/SignIn/SignIn.svelte)
 </script>
 
 <button class="theme-toggle" type="button" aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} 
