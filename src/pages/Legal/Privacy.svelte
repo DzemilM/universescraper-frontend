@@ -1,9 +1,13 @@
 <script>
   import LegalLayout from './LegalLayout.svelte'
+  import { SITE_OWNER, CONTACT_EMAIL } from '../../lib/site'
 </script>
 
 <LegalLayout title="Privacy Policy">
   <p>This page explains what Universal Scraper saves about you, where it's kept, and why.</p>
+
+  <h2>Who runs Universal Scraper</h2>
+  <p>Universal Scraper is run by {SITE_OWNER}. For any question about your data, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 
   <h2>What's saved on our server</h2>
   <ul>
@@ -31,8 +35,11 @@
   </ul>
   <p>Your data isn't sold, and the app doesn't use advertising or analytics trackers.</p>
 
-  <h2>Your choices</h2>
-  <p>There's no button to delete your account yet. A way to contact us and request deletion will be added before the app goes public.</p>
+  <h2>How long it's kept</h2>
+  <p>Your email and scrambled password are kept until your account is deleted.</p>
+
+  <h2>Deleting your account</h2>
+  <p>To delete your account and the data saved with it, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> from the address you signed up with.</p>
 
   <h2>Changes to this policy</h2>
   <p>This policy may change as the app grows. The date at the top of this page shows the latest version.</p>

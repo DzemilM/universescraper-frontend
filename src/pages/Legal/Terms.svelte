@@ -1,5 +1,6 @@
 <script>
   import LegalLayout from './LegalLayout.svelte'
+  import { SITE_OWNER, CONTACT_EMAIL } from '../../lib/site'
 </script>
 
 <LegalLayout title="Terms of Service">
@@ -35,4 +36,7 @@
 
   <h2>Changes to these terms</h2>
   <p>These terms may change as the app grows. The date at the top of this page shows the latest version.</p>
+
+  <h2>Contact</h2>
+  <p>Universal Scraper is run by {SITE_OWNER}. Questions about these terms go to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 </LegalLayout>
