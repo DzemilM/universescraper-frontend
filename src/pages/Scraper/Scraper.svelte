@@ -5,6 +5,7 @@
   import './Scraper.css'
   import { scrape } from '../../lib/api/scraper';
   import { validateUrl } from '../../lib/validation';
+  import DataView from './DataView.svelte';
 
   const savedToken = localStorage.getItem("accessToken");
 
@@ -104,16 +105,6 @@
   function clearRecent() {
     recent = [];
     localStorage.removeItem("recentScrapes");
-  }
-
-  // Turns "in_stock" / "countryOfOrigin" into "In stock" / "Country of origin".
-  function prettyKey(key){
-    const words = key.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
-    return words.charAt(0).toUpperCase() + words.slice(1);
-  }
-
-  function isLong(value){
-    return String(value).length > 120;
   }
 
   // "https://www.example.com/page/" → "example.com/page"
@@ -296,14 +287,7 @@
             <!-- sandbox="" blocks the scraped page's scripts, forms and popups -->
             <iframe class="page-frame" title="Scraped page preview" sandbox="" srcdoc={htmlPreview}></iframe>
           {:else if view === "preview"}
-            <dl class="preview">
-              {#each Object.entries(result) as [key, value]}
-                <div class="preview__row" class:preview__row--long={isLong(value)}>
-                  <dt>{prettyKey(key)}</dt>
-                  <dd>{value ?? "—"}</dd>
-                </div>
-              {/each}
-            </dl>
+              <DataView value={result} />
           {:else}
             <pre class="code"><code>{rawText}</code></pre>
           {/if}

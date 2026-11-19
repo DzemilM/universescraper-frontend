@@ -359,6 +359,52 @@
   color: var(--muted);
 }
 
+/* ---------- Nested data (DataView) ---------- */
+/* A value that is itself a block or list gets the full row width */
+.preview__row--nested { grid-template-columns: 1fr; gap: 8px; }
+.preview__row--nested > dd { font-weight: 400; }
+
+/* Inner blocks: indented with a line on the left, lighter rows */
+.data-block .data-block {
+  border-left: 2px solid var(--border);
+}
+.data-block .data-block > .preview__row {
+  padding: 6px 0 6px 14px;
+  border-bottom: 0;
+}
+
+.data-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.result__body > .data-list { padding: 14px 18px; }
+.data-list > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.data-list__index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  padding-top: 2px;
+}
+.data-list__body {
+  min-width: 0;
+  border-left: 2px solid var(--border);
+}
+.data-list__body > .data-block > .preview__row {
+  padding: 6px 0 6px 14px;
+  border-bottom: 0;
+}
+
+.data-link { overflow-wrap: anywhere; }
+.data-empty { color: var(--faint); }
+
 /* ---------- HTML page preview ---------- */
 /* Always white: scraped pages expect a light background */
 .page-frame {
