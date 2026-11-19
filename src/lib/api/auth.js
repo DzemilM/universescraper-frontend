@@ -34,7 +34,8 @@ export async function signup(email, password) {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.detail || "Signup failed");
+    const message = Array.isArray(result.detail) ? result.detail[0].msg : result.detail;
+    throw new Error(message || "Signup failed");
   }
 
   return result;
