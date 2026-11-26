@@ -410,7 +410,8 @@
 .page-frame {
   display: block;
   width: 100%;
-  height: 560px;
+  /* Never taller than 60% of the screen, so you can still swipe the page around it */
+  height: min(560px, 60vh);
   border: 0;
   background: #ffffff;
 }
@@ -419,7 +420,7 @@
 .code {
   margin: 0;
   padding: 18px;
-  max-height: 560px;
+  max-height: min(560px, 60vh);
   overflow: auto;
   background: var(--v-bg);
   color: var(--v-text);
@@ -480,20 +481,27 @@
    ========================================================= */
 @media (max-width: 640px) {
   .app__top { padding: 16px; }
+  /* Phones: keep the logo on one line and show Log out as an icon only */
+  .app__top .brand { white-space: nowrap; }
+  .logout { padding: 0 11px; }
+  .logout__label { display: none; }
   .app__main { padding-top: 40px; }
   .hero h1 { font-size: 32px; }
   .url-bar { flex-wrap: wrap; padding: 6px; }
   .url-bar__icon { display: none; }
   .url-bar input { padding: 0 10px; }
   .url-bar__submit { width: 100%; }
-  .page-frame { height: 440px; }
   .recent { flex-wrap: wrap; }
   .recent__list { flex-basis: 100%; order: 3; }
   .recent__item { max-width: 100%; }
   .result__head { flex-direction: column; align-items: stretch; }
   .result__tools { justify-content: space-between; }
-  .preview__row,
   .skeleton-row { grid-template-columns: 1fr; gap: 4px; }
+  /* Phones: label and value side by side so long data stays short */
+  .preview__row { grid-template-columns: minmax(84px, 34%) minmax(0, 1fr); gap: 10px; padding: 10px 14px; }
+  .preview__row--nested,
+  .preview__row--long { grid-template-columns: 1fr; gap: 6px; }
+  .preview dt { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -501,3 +509,7 @@
   .result { animation: none; }
   .skeleton { animation: none; }
 }
+
+/* Preview scrolls inside, same size limit as the JSON/Code and HTML boxes */
+.result__body > .preview,
+.result__body > .data-list { max-height: min(560px, 60vh); overflow-y: auto; }

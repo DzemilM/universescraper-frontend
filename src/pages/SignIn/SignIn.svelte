@@ -6,10 +6,9 @@
 
   import { validateEmail, validatePassword } from '../../lib/validation';
   import { login } from '../../lib/api/auth';
+  import { hasValidToken } from '../../lib/token';
 
-  const savedToken = localStorage.getItem("accessToken");
-
-  if (savedToken) {
+  if (hasValidToken()) {
       window.location.href = "/scraper";
   }
   

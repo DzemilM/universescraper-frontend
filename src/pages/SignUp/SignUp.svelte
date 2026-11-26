@@ -6,6 +6,8 @@
   import { signup } from '../../lib/api/auth'
   import { validateEmail, validatePassword } from '../../lib/validation'
 
+  let username = $state("");
+  let usernameError = $state("");
   let email = $state("");
   let password = $state("");
   let confirmPassword = $state("");
@@ -83,6 +85,26 @@
       {/if}
 
       <form onsubmit={handleSubmit}>
+        <div class="field" class:is-invalid={usernameError}>
+          <label for="username">Username</label>
+          <div class="field__control">
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="e.g. dzemil_99"
+              bind:value={username}
+              aria-invalid={usernameError.length > 0}
+              aria-describedby="username-hint"
+            />
+          </div>
+          <p class="field__hint" id="username-hint">3–30 letters, numbers or _. You'll use it to sign in.</p>
+          <p class="field__error" aria-live="polite">{usernameError}</p>
+        </div>
+
         <div class="field" class:is-invalid={emailError}>
           <label for="email">Email</label>
           <div class="field__control">
