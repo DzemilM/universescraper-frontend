@@ -40,7 +40,7 @@
 /* =========================================================
    Hero
    ========================================================= */
-.hero {
+.landing .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
@@ -50,7 +50,7 @@
   padding: 56px 40px 72px;
   animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.hero h1 {
+.landing .hero h1 {
   margin: 0 0 20px;
   font-family: var(--font-display);
   font-weight: 600;
@@ -60,27 +60,27 @@
   text-wrap: balance;
 }
 /* Lime marker under the words: readable in light and dark (lime text isn't, on light) */
-.hero .hl {
+.landing .hero .hl {
   box-shadow: inset 0 -0.3em 0 color-mix(in srgb, var(--accent) 75%, transparent);
 }
-.hero__lead {
+.landing .hero__lead {
   max-width: 34em;
   margin: 0 0 32px;
   font-size: 18px;
   color: var(--muted);
 }
-.hero__actions {
+.landing .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
-.hero__actions .btn {
+.landing .hero__actions .btn {
   width: auto;
   padding: 0 24px;
 }
 
 /* The animated scene is always dark, so it sits on its own dark panel */
-.hero__visual {
+.landing .hero__visual {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -89,8 +89,8 @@
   background: var(--v-bg);
 }
 /* Wider JSON card than on sign-in, so the prices aren't cut off */
-.hero__visual .output { width: 78%; }
-.hero__visual::after {
+.landing .hero__visual .output { width: 78%; }
+.landing .hero__visual::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -105,19 +105,19 @@
 /* =========================================================
    How it works
    ========================================================= */
-.steps {
+.landing .steps {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 40px 80px;
 }
-.steps h2 {
+.landing .steps h2 {
   margin: 0 0 20px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 24px;
   letter-spacing: -0.02em;
 }
-.steps__list {
+.landing .steps__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
@@ -126,7 +126,7 @@
   list-style: none;
   counter-reset: step;
 }
-.steps__list li {
+.landing .steps__list li {
   counter-increment: step;
   display: grid;
   align-content: start;
@@ -136,7 +136,7 @@
   border-radius: 16px;
   background: var(--surface);
 }
-.steps__list li::before {
+.landing .steps__list li::before {
   content: counter(step);
   display: grid;
   place-items: center;
@@ -150,8 +150,8 @@
   font-size: 13px;
   font-weight: 500;
 }
-.steps__list b { font-weight: 600; }
-.steps__list span { font-size: 15px; color: var(--muted); }
+.landing .steps__list b { font-weight: 600; }
+.landing .steps__list span { font-size: 15px; color: var(--muted); }
 
 /* =========================================================
    Footer
@@ -172,8 +172,8 @@
    Responsive
    ========================================================= */
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
-  .steps__list { grid-template-columns: 1fr; }
+  .landing .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+  .landing .steps__list { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .landing__top { padding: 16px; }
@@ -181,14 +181,14 @@
   .landing__top .brand,
   .landing__signin { white-space: nowrap; }
   /* Phones: the JSON card goes full width, overlapping the bottom of the browser */
-  .hero__visual .output { position: relative; right: auto; bottom: auto; width: 100%; margin-top: -56px; }
-  .hero__visual .scene { margin-bottom: 0; }
-  .hero__visual .output__code { font-size: 9px; }
-  .hero { padding: 24px 16px 48px; }
-  .hero__lead { font-size: 16px; }
-  .hero__actions .btn { width: 100%; }
-  .hero__visual { padding: 24px 14px 20px; }
-  .steps { padding: 0 16px 56px; }
+  .landing .hero__visual .output { position: relative; right: auto; bottom: auto; width: 100%; margin-top: -56px; }
+  .landing .hero__visual .scene { margin-bottom: 0; }
+  .landing .hero__visual .output__code { font-size: 9px; }
+  .landing .hero { padding: 24px 16px 48px; }
+  .landing .hero__lead { font-size: 16px; }
+  .landing .hero__actions .btn { width: 100%; }
+  .landing .hero__visual { padding: 24px 14px 20px; }
+  .landing .steps { padding: 0 16px 56px; }
 }
 
 /* Very small phones (around 320px): smaller logo text and buttons so the top bar fits */
@@ -196,9 +196,9 @@
   .landing__top .brand { font-size: 16px; gap: 8px; }
   .landing__nav { gap: 6px; }
   .landing__signin { padding: 0 12px; }
-  .hero__visual .output__code { font-size: 8px; }
+  .landing .hero__visual .output__code { font-size: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero { animation: none; }
+  .landing .hero { animation: none; }
 }
