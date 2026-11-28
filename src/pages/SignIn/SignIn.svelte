@@ -211,7 +211,7 @@
 
       <div class="divider">or</div>
 
-      <GoogleButton text="signin_with" onerror={(message) => formError = message} />
+      <GoogleButton onerror={(message) => formError = message} />
 
       <p class="switch">
         New to Universal Scraper? <a class="link" href="/signup">Create an account</a>

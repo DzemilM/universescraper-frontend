@@ -207,7 +207,7 @@
       <div class="divider">or</div>
 
       <!-- Google accounts skip email verification: Google has already checked the email -->
-      <GoogleButton text="signup_with" onerror={(message) => formError = message} />
+      <GoogleButton onerror={(message) => formError = message} />
 
       <p class="switch">
         Already have an account? <a class="link" href="/login">Sign in</a>

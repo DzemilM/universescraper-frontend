@@ -334,10 +334,20 @@
   border-top: 1px solid var(--border);
 }
 
-/* ---------- Google's sign-in button ---------- */
-/* Google draws the button itself; this only reserves its height so the page doesn't jump */
-.google-button {
+/* ---------- "Continue with Google" ---------- */
+/* Our button shows; Google's real button lies invisibly on top and takes the click */
+.google-button { position: relative; }
+.google-button__real {
+  position: absolute;
+  inset: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
-  min-height: 44px;
+  opacity: 0.01; /* not 0: some browsers ignore clicks on fully transparent iframes */
+  overflow: hidden;
 }
+/* In some browsers Google's button is shorter than ours (40px): stretch it so the whole button is clickable */
+.google-button__real > div { transform: scaleY(1.25); }
+/* Hover and keyboard focus happen on Google's button, so show them on ours */
+.google-button:hover .btn--ghost { border-color: var(--border-strong); }
+.google-button:focus-within .btn--ghost { box-shadow: 0 0 0 4px var(--ring); }
