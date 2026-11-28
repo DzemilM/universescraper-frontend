@@ -114,7 +114,7 @@
               autocomplete="username"
               autocapitalize="none"
               spellcheck="false"
-              placeholder="e.g. dzemil_99"
+              placeholder="your_username"
               aria-describedby="username-error"
               bind:value={username}
               aria-invalid={usernameError.length > 0}

@@ -93,7 +93,7 @@
               autocomplete="username"
               autocapitalize="none"
               spellcheck="false"
-              placeholder="e.g. dzemil_99"
+              placeholder="e.g. jane_doe"
               bind:value={username}
               aria-invalid={usernameError.length > 0}
               aria-describedby="username-hint"
