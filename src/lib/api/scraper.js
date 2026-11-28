@@ -13,7 +13,7 @@ export async function scrape(url, format, token) {
     
     if(response.status === 401) {
       localStorage.removeItem("accessToken");
-      window.location.href = "/";
+      window.location.href = "/login";
     }
 
     throw new Error(await errorMessage(response, "Scrape failed"));

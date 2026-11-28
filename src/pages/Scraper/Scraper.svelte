@@ -9,7 +9,7 @@
   import { hasValidToken } from '../../lib/token';
 
   if (!hasValidToken()) {
-      window.location.href = "/";
+      window.location.href = "/login";
   }
 
   // Sites the backend has a custom parser for — shown as quick-fill chips.
@@ -53,7 +53,7 @@
     }
 
     if (!token) {
-      window.location.href = "/";
+      window.location.href = "/login";
       return;
     }
 
@@ -76,7 +76,7 @@
 
   function logout(){
       localStorage.removeItem("accessToken");
-      window.location.href = "/";
+      window.location.href = "/login";
   }
 
   async function copyResult() {

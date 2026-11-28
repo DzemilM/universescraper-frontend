@@ -1,4 +1,5 @@
 <script>
+  import Landing from './pages/Landing/Landing.svelte'
   import SignIn from './pages/SignIn/SignIn.svelte'
   import SignUp from './pages/SignUp/SignUp.svelte'
   import Scraper from './pages/Scraper/Scraper.svelte'
@@ -17,8 +18,10 @@
   <Terms />
 {:else if page === '/privacy'}
   <Privacy />
-{:else if page === '/'}
+{:else if page === '/login'}
   <SignIn />
+{:else if page === '/'}
+  <Landing />
 {:else}
   <NotFound />
 {/if}

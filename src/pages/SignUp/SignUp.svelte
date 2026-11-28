@@ -68,7 +68,7 @@
           We sent a link to <strong>{sentTo}</strong>. Open it to verify your account, then sign in.
         </p>
       </div>
-      <a class="btn btn--primary" href="/">
+      <a class="btn btn--primary" href="/login">
         <span class="btn__label">Go to sign in</span>
       </a>
       <ResendVerification email={sentTo} />
@@ -204,7 +204,7 @@
       </form>
 
       <p class="switch">
-        Already have an account? <a class="link" href="/">Sign in</a>
+        Already have an account? <a class="link" href="/login">Sign in</a>
       </p>
       {/if}
     </div>
