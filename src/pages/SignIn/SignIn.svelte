@@ -119,7 +119,6 @@
               aria-describedby="username-error"
               bind:value={username}
               aria-invalid={usernameError.length > 0}
-              onblur={checkUsername}
               oninput={()=>{
                 if(usernameError.length > 0){
                   checkUsername();
@@ -149,8 +148,11 @@
               aria-invalid={passwordError.length > 0}
               onblur={()=>{
                 isCapsLockOn = false;
-                checkPassword();
-                }}
+                // Only warn about something typed; an empty box is checked when you press Sign in
+                if (password.length > 0) {
+                  checkPassword();
+                }
+              }}
               oninput={()=>{
                 if(passwordError.length > 0){
                   checkPassword();
