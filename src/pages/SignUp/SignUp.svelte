@@ -3,6 +3,7 @@
   import ThemeToggle from '../../lib/components/ThemeToggle.svelte'
   import AuthVisual from '../SignIn/AuthVisual.svelte'
   import ResendVerification from '../../lib/components/ResendVerification.svelte'
+  import GoogleButton from '../../lib/components/GoogleButton.svelte'
   import '../SignIn/SignIn.css'
   import { signup } from '../../lib/api/auth'
   import { validateEmail, validatePassword, validateUsername } from '../../lib/validation'
@@ -202,6 +203,11 @@
           <span class="btn__spinner" aria-hidden="true"></span>
         </button>
       </form>
+
+      <div class="divider">or</div>
+
+      <!-- Google accounts skip email verification: Google has already checked the email -->
+      <GoogleButton text="signup_with" onerror={(message) => formError = message} />
 
       <p class="switch">
         Already have an account? <a class="link" href="/login">Sign in</a>

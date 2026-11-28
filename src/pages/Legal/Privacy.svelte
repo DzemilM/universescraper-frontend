@@ -11,8 +11,10 @@
 
   <h2>What's saved on our server</h2>
   <ul>
-    <li><strong>Your email address</strong>, which is your username for signing in.</li>
+    <li><strong>Your username</strong>, which you sign in with.</li>
+    <li><strong>Your email address</strong>, used to verify your account.</li>
     <li><strong>A scrambled version of your password.</strong> It's hashed, so your real password isn't stored.</li>
+    <li><strong>If you sign in with Google:</strong> the email address Google shares with us and an ID for your Google account. No password is stored for these accounts.</li>
   </ul>
 
   <h2>What's saved in your browser</h2>
@@ -32,6 +34,7 @@
     <li><strong>Sites you scrape</strong> see a visit from our server.</li>
     <li><strong>The HTML preview</strong> can load images and styles directly from the scraped site, so that site may see your IP address.</li>
     <li><strong>Google Fonts</strong> supplies this app's fonts, so Google may see your IP address.</li>
+    <li><strong>Google sign-in</strong> loads on the sign-in and sign-up pages, so Google sees that visit, and handles your login if you choose it.</li>
   </ul>
   <p>Your data isn't sold, and the app doesn't use advertising or analytics trackers.</p>
 

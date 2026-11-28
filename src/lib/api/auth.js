@@ -59,3 +59,22 @@ export async function resendVerification(email) {
   const result = await response.json();
   return result.message;
 }
+
+export async function googleLogin(googleToken) {
+  const response = await fetch(`${API_URL}/auth/google`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      token: googleToken
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(await errorMessage(response, "Google sign-in failed"));
+  }
+
+  // Same answer as a normal login: { access_token, token_type }
+  return await response.json();
+}
