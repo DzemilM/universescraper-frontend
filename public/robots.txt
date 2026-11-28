@@ -1,0 +1,5 @@
+# Search engines may show every page except the scraper (it needs an account)
+User-agent: *
+Disallow: /scraper
+
+Sitemap: https://www.universescrape.com/sitemap.xml

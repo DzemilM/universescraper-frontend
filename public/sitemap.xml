@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages search engines should know about. Add new public pages here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.universescrape.com/</loc></url>
+  <url><loc>https://www.universescrape.com/signup</loc></url>
+  <url><loc>https://www.universescrape.com/login</loc></url>
+  <url><loc>https://www.universescrape.com/terms</loc></url>
+  <url><loc>https://www.universescrape.com/privacy</loc></url>
+</urlset>
