@@ -1,4 +1,5 @@
 import { API_URL } from './config';
+import { errorMessage } from './errors';
 
 export async function scrape(url, format, token) {
   const address = `${API_URL}/scrape?url=${encodeURIComponent(url)}&output=${format}`;
@@ -15,8 +16,7 @@ export async function scrape(url, format, token) {
       window.location.href = "/";
     }
 
-    const result = await response.json();
-    throw new Error(result.detail || "Scrape failed");  
+    throw new Error(await errorMessage(response, "Scrape failed"));
   }
 
   const type = response.headers.get("content-type");

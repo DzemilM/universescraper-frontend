@@ -1,42 +1,61 @@
 import { API_URL } from './config';
+import { errorMessage } from './errors';
 
-export async function login(email, password) {
+export async function login(username, password) {
   const response = await fetch(`${API_URL}/login`, {
     method: "POST",
     body: new URLSearchParams({
-        username: email,
+        username: username,
         password: password
     })
   });
 
-  const result = await response.json();
-
   if (!response.ok) {
-    throw new Error(result.detail || "Login failed");
+    const error = new Error(await errorMessage(response, "Login failed"));
+    error.status = response.status; // lets the page spot 403 "Email is not verified"
+    throw error;
   }
 
-  return result;
+  return await response.json();
 }
 
 
-export async function signup(email, password) {
+export async function signup(username, email, password) {
   const response = await fetch(`${API_URL}/signup`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      username: email,
+      username: username,
+      email: email,
       password: password
     })
   });
 
-  const result = await response.json();
-
   if (!response.ok) {
-    const message = Array.isArray(result.detail) ? result.detail[0].msg : result.detail;
-    throw new Error(message || "Signup failed");
+    throw new Error(await errorMessage(response, "Signup failed"));
   }
 
-  return result;
+  return await response.json();
+}
+
+export async function resendVerification(email) {
+  const response = await fetch(`${API_URL}/resend-verification`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email: email
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(await errorMessage(response, "Couldn't resend the email"));
+  }
+
+  // Always the same answer on purpose, so nobody can find out which emails have accounts.
+  const result = await response.json();
+  return result.message;
 }

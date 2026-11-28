@@ -2,9 +2,10 @@
   import Brand from '../../lib/components/Brand.svelte'
   import ThemeToggle from '../../lib/components/ThemeToggle.svelte'
   import AuthVisual from '../SignIn/AuthVisual.svelte'
+  import ResendVerification from '../../lib/components/ResendVerification.svelte'
   import '../SignIn/SignIn.css'
   import { signup } from '../../lib/api/auth'
-  import { validateEmail, validatePassword } from '../../lib/validation'
+  import { validateEmail, validatePassword, validateUsername } from '../../lib/validation'
 
   let username = $state("");
   let usernameError = $state("");
@@ -16,41 +17,32 @@
   let confirmPasswordError = $state("");
   let formError = $state("");
   let isLoading = $state(false);
-  let successMessage = $state("");
+  let sentTo = $state(""); // the email the verification link went to; shows the "Check your inbox" screen
   let isPasswordVisible = $state(false);
   let isConfirmPasswordVisible = $state(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
 
-    emailError = "";
-    passwordError = "";
-    confirmPasswordError = "";
     formError = "";
-    successMessage = "";
 
+    usernameError = validateUsername(username);
     emailError = validateEmail(email);
     passwordError = validatePassword(password);
     confirmPasswordError = password === confirmPassword
       ? ""
       : "Passwords do not match";
 
-    if (emailError || passwordError || confirmPasswordError) {
+    if (usernameError || emailError || passwordError || confirmPasswordError) {
       return;
     }
 
     isLoading = true;
 
     try {
-      const result = await signup(email, password);
-      if (!result.access_token) {
-        throw new Error("Signup response did not include an access token");
-      }
-      localStorage.setItem("accessToken", result.access_token);
-      successMessage = "Account created! Taking you to the scraper…";
-      window.setTimeout(() => {
-        window.location.href = "/scraper";
-      }, 1200);
+      // No login token anymore: the account stays locked until the email link is opened.
+      await signup(username.trim(), email.trim(), password);
+      sentTo = email.trim();
     } catch (error) {
       formError = error.message;
     } finally {
@@ -69,18 +61,24 @@
     </header>
 
     <div class="form-wrap">
+      {#if sentTo}
+      <div role="status">
+        <h1>Check your inbox</h1>
+        <p class="subtitle">
+          We sent a link to <strong>{sentTo}</strong>. Open it to verify your account, then sign in.
+        </p>
+      </div>
+      <a class="btn btn--primary" href="/">
+        <span class="btn__label">Go to sign in</span>
+      </a>
+      <ResendVerification email={sentTo} />
+      {:else}
       <h1>Create your account</h1>
       <p class="subtitle">Start building your scraping workspace.</p>
 
       {#if formError}
         <div class="form-alert" role="alert">
           {formError}
-        </div>
-      {/if}
-
-      {#if successMessage}
-        <div class="form-alert form-alert--success" role="status">
-          {successMessage}
         </div>
       {/if}
 
@@ -208,6 +206,7 @@
       <p class="switch">
         Already have an account? <a class="link" href="/">Sign in</a>
       </p>
+      {/if}
     </div>
 
     <footer class="auth__footer">

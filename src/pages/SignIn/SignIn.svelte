@@ -2,9 +2,10 @@
   import Brand from '../../lib/components/Brand.svelte'
   import ThemeToggle from '../../lib/components/ThemeToggle.svelte'
   import AuthVisual from './AuthVisual.svelte'
+  import ResendVerification from '../../lib/components/ResendVerification.svelte'
   import './SignIn.css'
 
-  import { validateEmail, validatePassword } from '../../lib/validation';
+  import { validatePassword } from '../../lib/validation';
   import { login } from '../../lib/api/auth';
   import { hasValidToken } from '../../lib/token';
 
@@ -12,21 +13,23 @@
       window.location.href = "/scraper";
   }
   
-  const savedEmail = localStorage.getItem("email");
-  let email = $state(savedEmail === null ? "" : savedEmail);
+  const savedUsername = localStorage.getItem("username");
+  let username = $state(savedUsername === null ? "" : savedUsername);
   let password = $state("");
   let isPasswordVisible = $state(false);
-  let emailError = $state("");
+  let usernameError = $state("");
   let passwordError = $state("");
   let formError = $state("");
+  let needsVerification = $state(false); // true after a 403 → show the Resend email box
   let isCapsLockOn = $state(false);
-  let emailInput;
+  let usernameInput;
   let passwordInput;
   let isLoading = $state(false);
-  let rememberMe = $state(savedEmail !== null);
+  let rememberMe = $state(savedUsername !== null);
 
-  function checkEmail(){
-    emailError = validateEmail(email);
+  // Only "is it filled in": the backend decides if the username is right.
+  function checkUsername(){
+    usernameError = username.trim().length === 0 ? "Username is required" : "";
   }
 
   function checkPassword(){
@@ -35,10 +38,10 @@
 
   async function handleSubmit(event){
     event.preventDefault();
-    checkEmail();
+    checkUsername();
     checkPassword();
-    if(emailError.length > 0){
-      emailInput.focus();
+    if(usernameError.length > 0){
+      usernameInput.focus();
       return;
     } else if(passwordError.length > 0){
       passwordInput.focus();
@@ -49,21 +52,24 @@
     isLoading = true;
 
     try {
-      const result = await login(email, password);
+      const result = await login(username.trim(), password);
       if (!result.access_token) {
         throw new Error("Login response did not include an access token");
       }
       localStorage.setItem("accessToken", result.access_token);
       if(rememberMe){
-        localStorage.setItem("email", email);
+        localStorage.setItem("username", username);
       } else {
-        localStorage.removeItem("email");
+        localStorage.removeItem("username");
       }
       
       window.location.href = "/scraper";
 
     } catch (error) {
-      formError = error.message;
+      needsVerification = error.status === 403;
+      formError = needsVerification
+        ? "Your email isn't verified yet. Open the link we sent when you signed up, then sign in again."
+        : error.message;
     } finally {
       isLoading = false;
     }
@@ -93,29 +99,35 @@
         <span>{formError}</span>
       </div>
 
+      {#if needsVerification}
+        <ResendVerification />
+      {/if}
+
       <form novalidate onsubmit={handleSubmit}>
-        <div class="field" class:is-invalid={emailError.length > 0}>
-          <label for="email">Email</label>
+        <div class="field" class:is-invalid={usernameError.length > 0}>
+          <label for="username">Username</label>
           <div class="field__control">
             <input
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="you@company.com"
-              aria-describedby="email-error"
-              bind:value={email}
-              aria-invalid={emailError.length > 0}
-              onblur={checkEmail}
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="e.g. dzemil_99"
+              aria-describedby="username-error"
+              bind:value={username}
+              aria-invalid={usernameError.length > 0}
+              onblur={checkUsername}
               oninput={()=>{
-                if(emailError.length > 0){
-                  checkEmail();
+                if(usernameError.length > 0){
+                  checkUsername();
                 }
               }}
-              bind:this={emailInput}
+              bind:this={usernameInput}
             />
           </div>
-          <p class="field__error" id="email-error" aria-live="polite">{emailError}</p>
+          <p class="field__error" id="username-error" aria-live="polite">{usernameError}</p>
         </div>
 
         <div class="field field--password" 

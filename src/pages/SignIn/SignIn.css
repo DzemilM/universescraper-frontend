@@ -202,6 +202,7 @@
   position: relative;
   width: 100%;
   height: 48px;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -315,4 +316,20 @@
   .form-wrap,
   .form-alert { animation: none; }
   .btn__spinner { animation-duration: 1.5s; }
+}
+
+/* ---------- Resend verification email ---------- */
+.resend { margin-top: 12px; }
+.resend__status {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+/* On sign-in, a thin line separates the resend box from the login form below it */
+.resend + form {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }

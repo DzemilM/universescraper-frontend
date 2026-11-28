@@ -19,7 +19,7 @@
   <p>These stay in your browser's storage. Logging out removes your login, and you can clear the rest in your browser's settings.</p>
   <ul>
     <li><strong>Your login</strong> (a token that expires after 30 minutes).</li>
-    <li><strong>Your email</strong>, only if you tick "Remember me".</li>
+    <li><strong>Your username</strong>, only if you tick "Remember me".</li>
     <li><strong>Your last 5 scraped links.</strong> The Clear button removes them.</li>
     <li><strong>Your light or dark theme choice.</strong></li>
   </ul>
