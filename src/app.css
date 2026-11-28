@@ -2,20 +2,21 @@
    Design tokens
    ========================================================= */
 :root {
-  --bg: #fafaf7;
-  --surface: #ffffff;
+  /* Soft off-white instead of pure white: easier on the eyes */
+  --bg: #f2f2ec;
+  --surface: #f9f9f4;
   --ink: #121310;
-  --muted: #6a6c64;
-  --faint: #9c9e96;
-  --border: #e3e3dc;
-  --border-strong: #cfcfc7;
+  --muted: #64665e;
+  --faint: #95978f;
+  --border: #dfdfd6;
+  --border-strong: #c9c9c0;
 
   --accent: #c6f24e;
   --primary-bg: #121310;
   --primary-fg: #fafaf7;
   --primary-hover: #2a2c26;
 
-  --danger: #d1322b;
+  --danger: #c32c25;
   --danger-bg: #fdf0ef;
   --success: #287a3d;
   --success-bg: #eef9ef;
