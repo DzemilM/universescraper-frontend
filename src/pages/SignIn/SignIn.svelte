@@ -216,12 +216,12 @@
       <GoogleButton onerror={(message) => formError = message} />
 
       <p class="switch">
-        New to Universal Scraper? <a class="link" href="/signup">Create an account</a>
+        New to UniverseScrape? <a class="link" href="/signup">Create an account</a>
       </p>
     </div>
 
     <footer class="auth__footer">
-      <span>© 2026 Universal Scraper</span>
+      <span>© 2026 UniverseScrape</span>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
     </footer>

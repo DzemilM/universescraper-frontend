@@ -27,7 +27,7 @@
   </main>
 
   <footer class="legal__footer">
-    <span>© 2026 Universal Scraper</span>
+    <span>© 2026 UniverseScrape</span>
     <a href="/terms">Terms</a>
     <a href="/privacy">Privacy</a>
   </footer>

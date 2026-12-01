@@ -1,6 +1,6 @@
 {
-  "name": "Universal Scraper",
-  "short_name": "Scraper",
+  "name": "UniverseScrape",
+  "short_name": "UniverseScrape",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0f100d",

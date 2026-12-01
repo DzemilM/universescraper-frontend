@@ -22,7 +22,7 @@
     </p>
     <a class="btn btn--primary not-found__home" href="/">
       <span class="btn__label">
-        Back to Universal Scraper
+        Back to UniverseScrape
         <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>

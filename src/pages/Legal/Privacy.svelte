@@ -4,10 +4,10 @@
 </script>
 
 <LegalLayout title="Privacy Policy">
-  <p>This page explains what Universal Scraper saves about you, where it's kept, and why.</p>
+  <p>This page explains what UniverseScrape saves about you, where it's kept, and why.</p>
 
-  <h2>Who runs Universal Scraper</h2>
-  <p>Universal Scraper is run by {SITE_OWNER}. For any question about your data, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+  <h2>Who runs UniverseScrape</h2>
+  <p>UniverseScrape is run by {SITE_OWNER}. For any question about your data, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 
   <h2>What's saved on our server</h2>
   <ul>
