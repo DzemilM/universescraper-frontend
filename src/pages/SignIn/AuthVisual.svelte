@@ -6,7 +6,7 @@
   // The left panel on sign-in and sign-up. Purely decorative, no logic needed.
 </script>
 
-<section class="auth__visual" aria-hidden="true">
+<section class="auth__visual">
   <Brand />
 
   <ScrapeScene />

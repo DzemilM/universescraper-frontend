@@ -15,7 +15,7 @@
   const titleWidth = Math.max(...products.map((p) => p.title.length))
 </script>
 
-<div class="scene">
+<div class="scene" aria-hidden="true">
   <div class="browser">
     <div class="browser__bar">
       <span class="dot"></span>
