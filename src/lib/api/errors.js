@@ -2,7 +2,7 @@
 export async function errorMessage(response, fallback) {
   // Rate limit: the reply has no "detail", so go by the status code.
   if (response.status === 429) {
-    return "Too many attempts, try again in a minute.";
+    return "Too many attempts, please try again later.";
   }
 
   // Some failures (e.g. a server error page) aren't JSON at all.

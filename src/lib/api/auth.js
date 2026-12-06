@@ -78,3 +78,36 @@ export async function googleLogin(googleToken) {
   // Same answer as a normal login: { access_token, token_type }
   return await response.json();
 }
+
+// POST a JSON body to the backend and return its JSON answer, or throw a readable error.
+async function postJson(path, body, fallback) {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+
+  if (!response.ok) {
+    throw new Error(await errorMessage(response, fallback));
+  }
+
+  return await response.json();
+}
+
+// Confirms the email from the link in the verification email. Doesn't log in, on purpose.
+export async function verifyEmail(token) {
+  return postJson("/verify", { token: token }, "Invalid or expired verification link");
+}
+
+// Always the same answer, so nobody can find out which emails are registered.
+export async function forgotPassword(email) {
+  const result = await postJson("/forgot-password", { email: email }, "Couldn't send the reset link");
+  return result.message;
+}
+
+// token comes from the link in the reset email; it works once, for 30 minutes.
+export async function resetPassword(token, newPassword) {
+  return postJson("/reset-password", { token: token, new_password: newPassword }, "Invalid or expired reset link");
+}

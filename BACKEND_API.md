@@ -124,3 +124,27 @@ minute" message instead of a generic error.
   you are testing sign-up on production.
 - There is no "forgot password" endpoint yet.
 - There is no logout endpoint: logging out = deleting the stored token on the client.
+
+---
+# Changes on 2026-12-06 (from the backend developer)
+## 1. Email verification moved to the frontend
+- The verification email links to `https://www.universescrape.com/verify-email?token=<token>`.
+- The `/verify-email` page calls `POST /verify` with JSON `{ "token": "<token>" }`.
+  - 200 `{"message": "Email verified"}` → show "Email verified, please sign in" + link to `/login`
+  - 400 `Invalid or expired verification link` → offer the resend-verification form
+- `GET /verify?token=...` no longer exists (405). Calling `POST /verify` twice is fine (200).
+- It does not log the user in, on purpose: a forwarded link must not give access to the account.
+## 2. Forgot / reset password
+- `POST /forgot-password` `{ "email": "..." }` → always 200 `{"message": "If that email is registered, a reset link was sent"}`.
+  The email links to `https://www.universescrape.com/reset-password?token=<token>`.
+- `POST /reset-password` `{ "token": "...", "new_password": "8–128 chars" }`
+  - 200 `{"message": "Password has been reset"}` → success + link to `/login`
+  - 400 `Invalid or expired reset link` → offer a new link (`/forgot-password`)
+  - 422 `new_password` too short/long
+- The link is valid for 30 minutes and works once. A successful reset also marks the email as verified.
+## 3. Rate limits for the new endpoints (per IP)
+| Endpoint | Limit |
+|---|---|
+| `POST /forgot-password` | 3 per hour |
+| `POST /reset-password` | 5 per minute |
+Exceeding a limit returns 429 → "Too many attempts, try again later".
