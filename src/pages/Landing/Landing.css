@@ -163,7 +163,7 @@
   padding: 24px 16px;
   border-top: 1px solid var(--border);
   font-size: 12px;
-  color: var(--faint);
+  color: var(--muted);
 }
 .landing__footer a { text-decoration: none; }
 .landing__footer a:hover { color: var(--ink); }
