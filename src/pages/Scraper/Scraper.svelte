@@ -42,8 +42,10 @@
 
   async function handleSubmit(event){
 
-    event.preventDefault();
+    event?.preventDefault(); // no event when a format button starts the scrape
     url = url.trim(); // cut spaces from pasting, so the backend gets a clean link
+    // "example.com" → "https://example.com", so people can skip typing it
+    if (url && !url.includes("://")) url = "https://" + url;
     const token = localStorage.getItem("accessToken");
     const urlError = validateUrl(url);
 
@@ -72,6 +74,13 @@
     }
   
     
+  }
+
+  // Switching JSON/HTML after a scrape fetches the page again in the new format.
+  function chooseFormat(newFormat) {
+    if (newFormat === format) return;
+    format = newFormat;
+    if (result !== null) handleSubmit();
   }
 
   function logout(){
@@ -171,8 +180,8 @@
         <div class="format">
           <span id="format-label">Output</span>
           <div class="segmented" role="group" aria-labelledby="format-label">
-            <button type="button" aria-pressed={format === "json"} onclick={() => format = "json"}>JSON</button>
-            <button type="button" aria-pressed={format === "html"} onclick={() => format = "html"}>HTML</button>
+            <button type="button" aria-pressed={format === "json"} disabled={isLoading} onclick={() => chooseFormat("json")}>JSON</button>
+            <button type="button" aria-pressed={format === "html"} disabled={isLoading} onclick={() => chooseFormat("html")}>HTML</button>
           </div>
         </div>
       </div>
