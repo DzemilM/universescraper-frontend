@@ -26,6 +26,7 @@
   let view = $state("preview"); // "preview" | "raw"
   let scrapedUrl = $state("");
   let isCopied = $state(false); // true for a moment after copying → button shows "Copied!"
+  let canTryHtml = $state(false); // JSON found nothing → offer the full page as HTML
 
   // Last scraped links, newest first
   const savedRecent = localStorage.getItem("recentScrapes");
@@ -42,7 +43,9 @@
 
   async function handleSubmit(event){
 
-    event?.preventDefault(); // no event when a format button starts the scrape
+    event?.preventDefault(); // no event when a button starts the scrape from code
+    if (isLoading) return;   // one scrape at a time
+    clearError();
     url = url.trim(); // cut spaces from pasting, so the backend gets a clean link
     // "example.com" → "https://example.com", so people can skip typing it
     if (url && !url.includes("://")) url = "https://" + url;
@@ -59,7 +62,6 @@
       return;
     }
 
-    formError = "";
     isLoading = true;
 
     try {
@@ -69,6 +71,8 @@
       localStorage.setItem("recentScrapes", JSON.stringify(recent));
     } catch(error) {
       formError = error.message;
+      // 404 "No data found" / 422 "Page structure not recognised" → HTML still works
+      canTryHtml = format === "json" && (error.status === 404 || error.status === 422);
     } finally {
       isLoading = false;
     }
@@ -80,7 +84,18 @@
   function chooseFormat(newFormat) {
     if (newFormat === format) return;
     format = newFormat;
-    if (result !== null) handleSubmit();
+    if (result !== null || canTryHtml) handleSubmit();
+  }
+
+  // "Try" and "Recent" buttons: fill the box and scrape right away.
+  function scrapeLink(link) {
+    url = link;
+    handleSubmit();
+  }
+
+  function clearError() {
+    formError = "";
+    canTryHtml = false;
   }
 
   function logout(){
@@ -153,8 +168,9 @@
           inputmode="url"
           autocomplete="off"
           spellcheck="false"
-          placeholder="https://example.com/product/123"
+          placeholder="example.com/product/123"
           bind:value={url}
+          oninput={clearError}
         />
         <button class="btn btn--primary url-bar__submit" class:is-loading={isLoading} type="submit" disabled={isLoading}>
           <span class="btn__label">
@@ -171,7 +187,7 @@
         <div class="examples">
           <span>Try:</span>
           {#each examples as example}
-            <button class="chip" type="button" onclick={() => url = example.url}>
+            <button class="chip" type="button" onclick={() => scrapeLink(example.url)}>
               {example.label}
             </button>
           {/each}
@@ -202,7 +218,7 @@
                   class="recent__item" 
                   type="button" 
                   title={link}
-                  onclick={() => url = link}
+                  onclick={() => scrapeLink(link)}
                   >
                   {shortLink(link)}
                 </button>
@@ -220,6 +236,9 @@
         <path d="M12 8v4.5M12 16h.01" />
       </svg>
       <span>{formError}</span>
+      {#if canTryHtml}
+        <button class="form-alert__action" type="button" onclick={() => chooseFormat("html")}>Try HTML instead</button>
+      {/if}
     </div>
 
     {#if isLoading}

@@ -513,3 +513,19 @@
 /* Preview scrolls inside, same size limit as the JSON/Code and HTML boxes */
 .result__body > .preview,
 .result__body > .data-list { max-height: min(560px, 60vh); overflow-y: auto; }
+
+/* "Try HTML instead" button inside the red error box */
+.form-alert__action {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.form-alert__action:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.form-alert__action:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

@@ -16,7 +16,9 @@ export async function scrape(url, format, token) {
       window.location.href = "/login";
     }
 
-    throw new Error(await errorMessage(response, "Scrape failed"));
+    const error = new Error(await errorMessage(response, "Scrape failed"));
+    error.status = response.status;
+    throw error;
   }
 
   const type = response.headers.get("content-type");
