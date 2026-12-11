@@ -73,6 +73,7 @@
       formError = error.message;
       // 404 "No data found" / 422 "Page structure not recognised" → HTML still works
       canTryHtml = format === "json" && (error.status === 404 || error.status === 422);
+      if (canTryHtml) formError = "Couldn't turn this page into JSON.";
     } finally {
       isLoading = false;
     }
@@ -121,7 +122,8 @@
     });
     const link = document.createElement("a");   // 1. make a new <a> link (not on the page)
     link.href = URL.createObjectURL(file);      // 2. give the file a temporary address, point the link at it
-    link.download = isHtml ? "result.html" : "result.json";// 3. the file name to save as
+    const site = new URL(scrapedUrl).hostname.replace(/^www\./, ""); // "https://www.example.com/x" → "example.com"
+    link.download = site + (isHtml ? ".html" : ".json");             // 3. the file name to save as
     link.click();                               // 4. click it from code → download starts
   }
 
