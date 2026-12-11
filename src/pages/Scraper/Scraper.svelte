@@ -115,7 +115,7 @@
         isCopied = false;
       }, 2000);
     } catch {
-      formError = "Couldn't copy. Open the JSON/Code tab, select the text and press Ctrl+C.";
+      formError = "Couldn't copy. Open the Raw tab, select the text and press Ctrl+C.";
     }
   }
 
@@ -262,14 +262,13 @@
       <section class="result">
         <div class="result__head">
           <div class="result__source">
-            <span class="badge">{isHtml ? "HTML" : "JSON"}</span>
             <a href={scrapedUrl} target="_blank" rel="noreferrer">{scrapedUrl}</a>
           </div>
 
           <div class="result__tools">
             <div class="tabs" role="tablist" aria-label="Result view">
               <button role="tab" type="button" aria-selected={view === "preview"} onclick={() => view = "preview"}>Preview</button>
-              <button role="tab" type="button" aria-selected={view === "raw"} onclick={() => view = "raw"}>{isHtml ? "Code" : "JSON"}</button>
+              <button role="tab" type="button" aria-selected={view === "raw"} onclick={() => view = "raw"}>Raw</button>
             </div>
             <button 
               class="icon-btn"

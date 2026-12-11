@@ -32,7 +32,9 @@
 
   // Only "is it filled in": the backend decides if the username is right.
   function checkUsername(){
-    usernameError = username.trim().length === 0 ? "Username is required" : "";
+    if (username.trim().length === 0) usernameError = "Username is required";
+    else if (username.includes("@")) usernameError = "Use your username here, not your email";
+    else usernameError = "";
   }
 
   function checkPassword(){
@@ -108,7 +110,7 @@
 
       <form novalidate onsubmit={handleSubmit}>
         <div class="field" class:is-invalid={usernameError.length > 0}>
-          <label for="username">Username</label>
+          <label for="username">Username (not email)</label>
           <div class="field__control">
             <input
               id="username"
