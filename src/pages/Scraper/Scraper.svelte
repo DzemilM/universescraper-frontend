@@ -8,8 +8,10 @@
   import DataView from './DataView.svelte';
   import { hasValidToken } from '../../lib/token';
 
+  const hadToken = localStorage.getItem("accessToken") !== null; // read before hasValidToken removes an expired one
   if (!hasValidToken()) {
-      window.location.href = "/login";
+      // had a token → it expired, so the sign-in page explains why you're there
+      window.location.href = hadToken ? "/login?expired=1" : "/login";
   }
 
   // Sites the backend has a custom parser for — shown as quick-fill chips.
@@ -70,6 +72,7 @@
       recent = [scrapedUrl, ...recent.filter((r) => r !== scrapedUrl)].slice(0, 5);
       localStorage.setItem("recentScrapes", JSON.stringify(recent));
     } catch(error) {
+      result = null; // don't leave the previous site's result under this error
       formError = error.message;
       // 404 "No data found" / 422 "Page structure not recognised" → HTML still works
       canTryHtml = format === "json" && (error.status === 404 || error.status === 422);

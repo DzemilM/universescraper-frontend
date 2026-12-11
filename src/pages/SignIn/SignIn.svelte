@@ -20,7 +20,9 @@
   let isPasswordVisible = $state(false);
   let usernameError = $state("");
   let passwordError = $state("");
-  let formError = $state("");
+  // "/login?expired=1" = the scraper sent you here because your login ran out
+  const isExpired = new URLSearchParams(window.location.search).has("expired");
+  let formError = $state(isExpired ? "Your session ended, please sign in again." : "");
   let needsVerification = $state(false); // true after a 403 → show the Resend email box
   let isCapsLockOn = $state(false);
   let usernameInput;
