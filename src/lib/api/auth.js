@@ -21,62 +21,18 @@ export async function login(username, password) {
 
 
 export async function signup(username, email, password) {
-  const response = await fetch(`${API_URL}/signup`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      username: username,
-      email: email,
-      password: password
-    })
-  });
-
-  if (!response.ok) {
-    throw new Error(await errorMessage(response, "Signup failed"));
-  }
-
-  return await response.json();
+  return postJson("/signup", { username: username, email: email, password: password }, "Signup failed");
 }
 
+// Always the same answer on purpose, so nobody can find out which emails have accounts.
 export async function resendVerification(email) {
-  const response = await fetch(`${API_URL}/resend-verification`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      email: email
-    })
-  });
-
-  if (!response.ok) {
-    throw new Error(await errorMessage(response, "Couldn't resend the email"));
-  }
-
-  // Always the same answer on purpose, so nobody can find out which emails have accounts.
-  const result = await response.json();
+  const result = await postJson("/resend-verification", { email: email }, "Couldn't resend the email");
   return result.message;
 }
 
+// Same answer as a normal login: { access_token, token_type }
 export async function googleLogin(googleToken) {
-  const response = await fetch(`${API_URL}/auth/google`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      token: googleToken
-    })
-  });
-
-  if (!response.ok) {
-    throw new Error(await errorMessage(response, "Google sign-in failed"));
-  }
-
-  // Same answer as a normal login: { access_token, token_type }
-  return await response.json();
+  return postJson("/auth/google", { token: googleToken }, "Google sign-in failed");
 }
 
 // POST a JSON body to the backend and return its JSON answer, or throw a readable error.
